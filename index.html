@@ -1,0 +1,75 @@
+<!-- BMI CHECKER -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI CHECKER</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+ </head>
+ <body background="https://i.pinimg.com/originals/6d/b2/f3/6db2f3bbfb7b7d319766d2f03545a7ca.jpg">
+
+    <div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="bg-white p-5 shadow rounded d-flex align-items-center" style="max-width: 800px;">
+      <div class="me-4">
+        <img src="https://play-lh.googleusercontent.com/O_chkKtgkHBXKeOtrWLxQVEST-YfRL31Y7CPy1sLbnH8QY5HwAcK0X4Y1AF1Iy0P9Lqi" 
+             alt="BMI" class="img-fluid" width="200">
+      </div>
+      <div>
+        <h1 class="mb-4 text-center">Calculate Your BMI</h1>
+
+       <div class="mb-3 ">
+          <label for="weight" class="form-label fw-bold">Weight (kg)</label>
+          <br>
+          <input type="number" class="form rounded" id="weight" placeholder="Enter Your weight">
+        </div>
+       <div class="mb-3 ">
+          <label for="height" class="form-label fw-bold">Height (cm)</label>
+          <br>
+          <input type="number" class="form rounded" id="height" placeholder="Enter Your Height">
+        </div>
+        <div class="d-flex gap-2 justify-content-center mb-3"></div>
+        <button class="btn btn-primary" onclick="BMIcalc()">Calculate BMI</button>
+        <button class="btn btn-secondary" onclick="resetform()">Reset</button>
+        <br><br>
+        
+        <div id="result" class="fw-bold text-center text-dark"></div>
+    </div>
+
+<script>
+    function BMIcalc() {
+      const weight = document.getElementById("weight").value;
+      const height = document.getElementById("height").value;
+      const result=document.getElementById("result");
+
+      if (weight > 0 && height > 0) {
+        let bmi = (weight / ((height / 100) ** 2)).toFixed(2);
+        let category = "";
+
+        if (bmi < 18.5) message = "You are underweight.";
+      else if (bmi < 24.9) message = "You have a normal weight.";
+      else if (bmi < 29.9) message = "You are overweight.";
+      else message = "You are obese.";
+
+      result.innerHTML = `
+        <div class="alert alert-success text-start">
+          <strong>BMI:</strong> ${bmi}<br>
+          ✅ ${message}
+        </div>`;
+    } else {
+      result.innerHTML = `
+        <div class="alert alert-success text-start">
+          Please enter valid weight and height.
+        </div>`;
+    }
+  }
+
+    function resetform() {
+      document.getElementById("weight").value = "";
+      document.getElementById("height").value = "";
+      document.getElementById("result").innerHTML = "";
+    }
+  </script>
+ </body>
+ </html>
